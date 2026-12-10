@@ -5,18 +5,20 @@
 // AgentQuest toward more badge mints and more daily check-ins. This program
 // writes that sentence to $OUTPUT_DIR/entry.txt (default /output/entry.txt).
 //
-// v2: at the 30-day milestone, a holder may send one free badge to a
-// friend, so each long streak brings in a new minter who then checks in
-// daily for their own milestone badges. It replaces the v1 "streak shield"
-// idea (R1 rank 1,286/3,731): the shield only protected existing streaks,
-// while the gift creates new mints and new daily check-ins.
+// v3: a streak shield at every 7-day streak that saves one missed day,
+// and the holder may send it to a friend — who can use it only once they
+// mint a badge. The gift itself gives friends a reason to mint, and the
+// shield then keeps them checking in daily. It keeps the v1 shield
+// mechanism (R1 rank 1,286/3,731, score 536.462) and adds the referral
+// pull v2's gift idea was reaching for (v2: R2 rank 2,068/5,008,
+// score 341.997 — the gift alone scored worse). One idea, one sentence.
 // It is fully deterministic: no network, no randomness, no clock reads.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SENTENCE =
-  "When a holder reaches the 30-day milestone, let them send one free badge to a friend, so each long streak brings in a new minter who then checks in daily to earn their own 3, 7, 14 and 30-day badges.";
+  "Give each holder a streak shield at every 7-day streak that saves one missed day, and let them send it to a friend, who can use it once they mint a badge, so a gift gives friends a reason to mint and keep checking in daily.";
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 240 characters,
 // not only white space. Fail loudly here rather than shipping an entry
